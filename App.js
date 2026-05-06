@@ -1,0 +1,20 @@
+import 'react-native-gesture-handler';
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import AppNavigator from './src/navigation/AppNavigator';
+import { LocaleProvider } from './src/i18n/LocaleContext';
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <LocaleProvider>
+        <NavigationContainer>
+          <StatusBar style="light" />
+          <AppNavigator />
+        </NavigationContainer>
+      </LocaleProvider>
+    </SafeAreaProvider>
+  );
+}

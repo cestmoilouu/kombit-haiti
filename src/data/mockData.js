@@ -1,0 +1,325 @@
+// Mock data for Kombit
+// All coordinates clustered around Port-au-Prince, Haiti
+// (~18.5944° N, -72.3074° W)
+
+export const HAITI_REGIONS = [
+  { id: 'pap', name: 'Port-au-Prince', lat: 18.5944, lng: -72.3074 },
+  { id: 'pet', name: 'Pétion-Ville', lat: 18.5125, lng: -72.2853 },
+  { id: 'cap', name: 'Cap-Haïtien', lat: 19.7592, lng: -72.2042 },
+  { id: 'lec', name: 'Les Cayes', lat: 18.1968, lng: -73.7500 },
+  { id: 'jac', name: 'Jacmel', lat: 18.2342, lng: -72.5347 },
+];
+
+// Live drivers / vehicles for the map
+// type: 'taptap' | 'moto' | 'taxi'
+export const LIVE_VEHICLES = [
+  { id: 'v1', type: 'taptap', driver: 'Jean Pierre', plate: 'AA-12-345', lat: 18.5965, lng: -72.3030, route: 'Delmas → Centre-Ville', rating: 4.6 },
+  { id: 'v2', type: 'taptap', driver: 'Mackenson Louis', plate: 'BB-44-211', lat: 18.5901, lng: -72.3120, route: 'Pétion-Ville → Tabarre', rating: 4.4 },
+  { id: 'v3', type: 'taptap', driver: 'Wilfrid Joseph', plate: 'CC-98-002', lat: 18.6022, lng: -72.3001, route: 'Carrefour → Champ de Mars', rating: 4.7 },
+  { id: 'v4', type: 'moto', driver: 'Ronaldo Saintil', plate: 'M-7821', lat: 18.5950, lng: -72.3080, rating: 4.8 },
+  { id: 'v5', type: 'moto', driver: 'Junior Cadet', plate: 'M-3344', lat: 18.5975, lng: -72.3065, rating: 4.9 },
+  { id: 'v6', type: 'moto', driver: 'Frantz Désir', plate: 'M-5612', lat: 18.5920, lng: -72.3105, rating: 4.5 },
+  { id: 'v7', type: 'moto', driver: 'Shelove Antoine', plate: 'M-9921', lat: 18.5990, lng: -72.3110, rating: 5.0 },
+  { id: 'v8', type: 'taxi', driver: 'Patrick Bernard', plate: 'T-0042', lat: 18.5935, lng: -72.3055, rating: 4.7 },
+  { id: 'v9', type: 'taxi', driver: 'Marie-Carmelle Étienne', plate: 'T-1180', lat: 18.5982, lng: -72.3045, rating: 4.9 },
+  { id: 'v10', type: 'taxi', driver: 'Daniel Charles', plate: 'T-2207', lat: 18.5910, lng: -72.3088, rating: 4.6 },
+  { id: 'v11', type: 'taptap', driver: 'Wilner Pierre-Louis', plate: 'DD-50-019', lat: 18.5870, lng: -72.3150, route: 'Croix-des-Bouquets → PAP', rating: 4.3 },
+  { id: 'v12', type: 'moto', driver: 'Edrice François', plate: 'M-8800', lat: 18.6005, lng: -72.3022, rating: 4.7 },
+];
+
+// Vehicle type info / pricing for ride-hailing
+export const VEHICLE_TYPES = [
+  {
+    id: 'taptap',
+    nameKey: 'vehicleTaptap',
+    descKey: 'vehicleTaptapDesc',
+    color: '#F5A623',
+    icon: 'bus',
+    capacity: '8-12 passengers',
+    baseFare: 25,        // HTG
+    perKm: 8,
+    perMin: 2,
+    minFare: 25,
+    eta: 4,
+  },
+  {
+    id: 'moto',
+    nameKey: 'vehicleMoto',
+    descKey: 'vehicleMotoDesc',
+    color: '#7B61FF',
+    icon: 'motorcycle',
+    capacity: '1 passenger',
+    baseFare: 75,
+    perKm: 25,
+    perMin: 4,
+    minFare: 100,
+    eta: 2,
+  },
+  {
+    id: 'taxi',
+    nameKey: 'vehicleTaxi',
+    descKey: 'vehicleTaxiDesc',
+    color: '#FFC32B',
+    icon: 'taxi',
+    capacity: '4 passengers',
+    baseFare: 200,
+    perKm: 60,
+    perMin: 10,
+    minFare: 300,
+    eta: 6,
+  },
+];
+
+// Restaurants for food delivery
+export const RESTAURANTS = [
+  {
+    id: 'r1',
+    name: 'Chez Yvonne',
+    cuisine: 'Haitian classics',
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600',
+    rating: 4.8,
+    eta: '25-35 min',
+    deliveryFee: 100,
+    tags: ['griot', 'diri kole', 'soup joumou'],
+    menu: [
+      { id: 'm1', name: 'Griot ak Bannann', desc: 'Fried pork with plantains', price: 650, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400' },
+      { id: 'm2', name: 'Diri Kole ak Pwa', desc: 'Rice and red beans', price: 350, image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400' },
+      { id: 'm3', name: 'Soup Joumou', desc: 'Traditional pumpkin soup', price: 450, image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=400' },
+      { id: 'm4', name: 'Pikliz', desc: 'Spicy pickled cabbage side', price: 100, image: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400' },
+    ],
+  },
+  {
+    id: 'r2',
+    name: 'Lakay BBQ',
+    cuisine: 'Grilled & BBQ',
+    image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600',
+    rating: 4.6,
+    eta: '20-30 min',
+    deliveryFee: 75,
+    tags: ['poul boukannen', 'lambi'],
+    menu: [
+      { id: 'm5', name: 'Poul Boukannen', desc: 'Grilled chicken with sauce ti malice', price: 750, image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400' },
+      { id: 'm6', name: 'Lambi Boukannen', desc: 'Grilled conch in creole sauce', price: 1200, image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=400' },
+      { id: 'm7', name: 'Tasso Kabrit', desc: 'Fried goat meat', price: 900, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400' },
+    ],
+  },
+  {
+    id: 'r3',
+    name: 'Patisserie Marie Beliard',
+    cuisine: 'Bakery & sweets',
+    image: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600',
+    rating: 4.9,
+    eta: '15-25 min',
+    deliveryFee: 50,
+    tags: ['patty', 'pen patat', 'jus frais'],
+    menu: [
+      { id: 'm8', name: 'Pâté Haïtien', desc: 'Flaky pastry filled with beef', price: 75, image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400' },
+      { id: 'm9', name: 'Pen Patat', desc: 'Sweet potato bread pudding', price: 200, image: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400' },
+      { id: 'm10', name: 'Jus Chadèk', desc: 'Fresh grapefruit juice', price: 150, image: 'https://images.unsplash.com/photo-1546173159-315724a31696?w=400' },
+    ],
+  },
+  {
+    id: 'r4',
+    name: 'Pizza Garden PAP',
+    cuisine: 'Pizza & Italian',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600',
+    rating: 4.5,
+    eta: '30-40 min',
+    deliveryFee: 100,
+    tags: ['pizza', 'pasta'],
+    menu: [
+      { id: 'm11', name: 'Pizza Lakay', desc: 'Local toppings: griot, pikliz', price: 1100, image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400' },
+      { id: 'm12', name: 'Pizza Margherita', desc: 'Tomato, mozzarella, basil', price: 950, image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400' },
+    ],
+  },
+  {
+    id: 'r5',
+    name: 'Epis Café',
+    cuisine: 'Coffee & breakfast',
+    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600',
+    rating: 4.7,
+    eta: '10-20 min',
+    deliveryFee: 60,
+    tags: ['kafe', 'breakfast'],
+    menu: [
+      { id: 'm13', name: 'Kafe Ayisyen', desc: 'Strong Haitian coffee', price: 100, image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400' },
+      { id: 'm14', name: 'Akra & Spaghetti', desc: 'Classic breakfast plate', price: 400, image: 'https://images.unsplash.com/photo-1543353071-873f17a7a088?w=400' },
+    ],
+  },
+];
+
+export const FOOD_CATEGORIES = [
+  { id: 'c1', name: 'Haitian', emoji: '🇭🇹' },
+  { id: 'c2', name: 'BBQ', emoji: '🔥' },
+  { id: 'c3', name: 'Bakery', emoji: '🥐' },
+  { id: 'c4', name: 'Pizza', emoji: '🍕' },
+  { id: 'c5', name: 'Coffee', emoji: '☕' },
+  { id: 'c6', name: 'Juices', emoji: '🥤' },
+  { id: 'c7', name: 'Seafood', emoji: '🦞' },
+];
+
+// Rentals: cars + motorcycles
+export const RENTAL_CARS = [
+  {
+    id: 'c1',
+    name: 'Toyota RAV4 2022',
+    type: 'SUV',
+    image: 'https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=800',
+    seats: 5,
+    transmission: 'Automatic',
+    fuel: 'Gasoline',
+    pricePerDay: 6500,    // HTG
+    pricePerWeek: 38000,
+    rating: 4.8,
+    location: 'Pétion-Ville',
+    features: ['AC', '4x4', 'Bluetooth', 'GPS'],
+  },
+  {
+    id: 'c2',
+    name: 'Hyundai Elantra 2021',
+    type: 'Sedan',
+    image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800',
+    seats: 5,
+    transmission: 'Automatic',
+    fuel: 'Gasoline',
+    pricePerDay: 4500,
+    pricePerWeek: 26000,
+    rating: 4.6,
+    location: 'Port-au-Prince',
+    features: ['AC', 'Bluetooth', 'Backup camera'],
+  },
+  {
+    id: 'c3',
+    name: 'Nissan Patrol 2020',
+    type: '4x4 SUV',
+    image: 'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=800',
+    seats: 7,
+    transmission: 'Automatic',
+    fuel: 'Diesel',
+    pricePerDay: 9000,
+    pricePerWeek: 52000,
+    rating: 4.9,
+    location: 'Tabarre',
+    features: ['AC', '4x4', 'GPS', 'Roof rack'],
+  },
+  {
+    id: 'c4',
+    name: 'Toyota Corolla 2019',
+    type: 'Compact',
+    image: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800',
+    seats: 5,
+    transmission: 'Manual',
+    fuel: 'Gasoline',
+    pricePerDay: 3500,
+    pricePerWeek: 20000,
+    rating: 4.5,
+    location: 'Delmas',
+    features: ['AC', 'Bluetooth'],
+  },
+];
+
+export const RENTAL_MOTOS = [
+  {
+    id: 'mo1',
+    name: 'Honda CG 150',
+    type: 'Standard',
+    image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800',
+    cc: 150,
+    transmission: 'Manual',
+    pricePerDay: 1200,
+    pricePerWeek: 7000,
+    rating: 4.7,
+    location: 'Port-au-Prince',
+    features: ['Helmet included', 'Lock'],
+  },
+  {
+    id: 'mo2',
+    name: 'Yamaha YBR 125',
+    type: 'Commuter',
+    image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800',
+    cc: 125,
+    transmission: 'Manual',
+    pricePerDay: 1000,
+    pricePerWeek: 6000,
+    rating: 4.6,
+    location: 'Pétion-Ville',
+    features: ['Helmet included'],
+  },
+  {
+    id: 'mo3',
+    name: 'Honda XR 250',
+    type: 'Off-road',
+    image: 'https://images.unsplash.com/photo-1591637333472-3624bb95115a?w=800',
+    cc: 250,
+    transmission: 'Manual',
+    pricePerDay: 2200,
+    pricePerWeek: 12500,
+    rating: 4.9,
+    location: 'Jacmel',
+    features: ['Helmet included', 'Off-road tires', 'Saddle bags'],
+  },
+  {
+    id: 'mo4',
+    name: 'Bajaj Pulsar 180',
+    type: 'Sport',
+    image: 'https://images.unsplash.com/photo-1635073910167-c87aa3e3b39c?w=800',
+    cc: 180,
+    transmission: 'Manual',
+    pricePerDay: 1500,
+    pricePerWeek: 8500,
+    rating: 4.5,
+    location: 'Carrefour',
+    features: ['Helmet included', 'Disc brakes'],
+  },
+];
+
+// Sample order history
+export const ORDER_HISTORY = [
+  {
+    id: 'o1',
+    type: 'ride',
+    title: 'Moto-Taxi to Champ de Mars',
+    subtitle: 'With Ronaldo Saintil',
+    date: '2026-05-02',
+    amount: 250,
+    status: 'Completed',
+  },
+  {
+    id: 'o2',
+    type: 'food',
+    title: 'Chez Yvonne — Griot ak Bannann',
+    subtitle: '3 items · Delivered',
+    date: '2026-05-01',
+    amount: 1200,
+    status: 'Delivered',
+  },
+  {
+    id: 'o3',
+    type: 'rental',
+    title: 'Honda CG 150 — 3 day rental',
+    subtitle: 'Apr 25 → Apr 28',
+    date: '2026-04-25',
+    amount: 3600,
+    status: 'Returned',
+  },
+  {
+    id: 'o4',
+    type: 'ride',
+    title: 'Taptap from Pétion-Ville',
+    subtitle: 'With Jean Pierre',
+    date: '2026-04-22',
+    amount: 75,
+    status: 'Completed',
+  },
+];
+
+// Pickup suggestions
+export const PLACE_SUGGESTIONS = [
+  { id: 'p1', name: 'Champ de Mars', address: 'Port-au-Prince' },
+  { id: 'p2', name: 'Place St-Pierre', address: 'Pétion-Ville' },
+  { id: 'p3', name: 'Marché en Fer', address: 'Centre-Ville' },
+  { id: 'p4', name: 'Aéroport Toussaint Louverture', address: 'Tabarre' },
+  { id: 'p5', name: 'Karibe Convention Center', address: 'Juvénat' },
+  { id: 'p6', name: 'Université d\'État', address: 'Port-au-Prince' },
+  { id: 'p7', name: 'Hôpital Général', address: 'Port-au-Prince' },
+];
